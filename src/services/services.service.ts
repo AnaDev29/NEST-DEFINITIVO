@@ -10,8 +10,8 @@ export class ServicesService {
     private prisma: PrismaService
   ){}
 
-  create(createServiceDto: CreateServiceDto) {
-    return 'This action adds a new service';
+  create(body: any) {
+    return this.prisma.services.create({data:body})
   }
 
   findAll() {
@@ -21,14 +21,28 @@ export class ServicesService {
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} service`;
+    return this.prisma.services.findFirst({
+      where:{id: id}
+    })
   }
 
-  update(id: number, updateServiceDto: UpdateServiceDto) {
-    return `This action updates a #${id} service`;
+  async update(id: number, body: any) {
+    return await this.prisma.services.update({
+      where:{ id: id},
+      data: body
+
+    })
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} service`;
+  async remove(id: number) {
+    await this.prisma.services.delete({
+      where: { id: id}
+    })
+    return{
+      "success": true,
+      "menssge": "Eliminado correctamente",
+      "id": id
+    }
+
   }
 }

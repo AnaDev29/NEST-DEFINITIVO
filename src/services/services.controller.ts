@@ -8,8 +8,8 @@ export class ServicesController {
   constructor(private readonly servicesService: ServicesService) {}
 
   @Post()
-  create(@Body() createServiceDto: CreateServiceDto) {
-    return this.servicesService.create(createServiceDto);
+  create(@Body() body: any) {
+    return this.servicesService.create(body)
   }
 
   @Get()
@@ -23,8 +23,14 @@ export class ServicesController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateServiceDto: UpdateServiceDto) {
-    return this.servicesService.update(+id, updateServiceDto);
+  update(@Param('id') id:string , 
+         @Body() body: any ) {
+    return {
+      "success" : true,
+      "message" : "Actualizando correctamente",
+      "id" : id,
+      "data" : this.servicesService.update(+id,body)
+    }
   }
 
   @Delete(':id')
