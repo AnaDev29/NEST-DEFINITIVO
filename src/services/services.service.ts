@@ -15,7 +15,9 @@ export class ServicesService {
   }
 
   findAll() {
-   return this.prisma.services.findMany()
+   return this.prisma.services.findMany({
+    orderBy:{ name: 'desc' }
+   })
   }
 
   findOne(id: number) {
