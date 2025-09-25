@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { HttpException, Injectable } from '@nestjs/common';
 import { CreateServiceDto } from './dto/create-service.dto';
 import { UpdateServiceDto } from './dto/update-service.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -10,8 +10,23 @@ export class ServicesService {
     private prisma: PrismaService
   ){}
 
-  create(body: any) {
-    return this.prisma.services.create({data:body})
+  async create(servicesDto: CreateServiceDto) {
+    //validacion Logica (de negocio)
+    //¿el servicio ya existe?
+    //si ya existe devolver
+    let existe = await this.prisma.services.findFirst({where:{name: servicesDto.name}})
+    if(existe){
+      //error: servivio ya existe
+      throw new HttpException({
+        "exito": false,
+        "mensaje": "El servicio ya existe"
+      }, 404)
+    }
+    else {
+      //no existe la marca
+      //se puede creae
+      return await this.prisma.services.create({data:{ name: servicesDto.name}})
+    }
   }
 
   findAll() {

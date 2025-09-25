@@ -8,8 +8,8 @@ export class ServicesController {
   constructor(private readonly servicesService: ServicesService) {}
 
   @Post()
-  create(@Body() body: any) {
-    return this.servicesService.create(body)
+  create(@Body() servicesDto: CreateServiceDto) {
+    return this.servicesService.create(servicesDto)
   }
 
   @Get()

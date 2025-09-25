@@ -1,49 +1,34 @@
-import { Controller, Param, Delete, Get, Patch, Post } from '@nestjs/common';
-
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { EmployeesService } from './employees.service';
+import { CreateEmployeeDto } from './dto/create-employee.dto';
+import { UpdateEmployeeDto } from './dto/update-employee.dto';
 
 @Controller('employees')
 export class EmployeesController {
-  //endpoint: Destino de la request
-  // Se escribe como una funcion en una clase controlador
-
-  @Get()
-  getEmployees():string {
-    return "Aqui se podran consultar todos los empleados"
-
-  }
-  
-  @Get(":id")
-  getEmployeesById(@Param("id") id:string){
-    return `Aqui se va a consultar empleado con id: ${ id }`
-  }
+  constructor(private readonly employeesService: EmployeesService) {}
 
   @Post()
-  createEmployees():string{
-    return ("Aqui se podran registrar empleados")
+  create(@Body() createEmployeeDto: CreateEmployeeDto) {
+    return this.employeesService.create(createEmployeeDto);
   }
 
-  @Post(":id")
-  createEmployeesById(@Param("id") id:string ){
-    return `Aqui se podra crear empleado con id: ${ id }`
+  @Get()
+  findAll() {
+    return this.employeesService.findAll();
   }
 
-  @Patch()
-  updateEmployees():string{
-    return ("Aqui se podran actualizar los empleados")
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.employeesService.findOne(+id);
   }
 
-  @Patch(":id")
-  updateEmployeesById(@Param("id") id:string){
-    return `Aqui se va a actualizar empleado con id: ${ id }`
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateEmployeeDto: UpdateEmployeeDto) {
+    return this.employeesService.update(+id, updateEmployeeDto);
   }
 
-  @Delete()
-  deleteEmployees():string{
-    return ("Aqui se podran eliminar los empleados")
-  }
-
-  @Delete(":id")
-  deleteEmployeesById(@Param("id") id:string){
-    return (`Aqui se eliminara empleado con id ${ id }`)
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.employeesService.remove(+id);
   }
 }

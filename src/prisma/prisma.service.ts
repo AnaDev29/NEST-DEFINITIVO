@@ -3,6 +3,8 @@ import { PrismaClient } from 'generated/prisma';
 
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit , OnModuleDestroy  {
+ brands: any;
+  negocios: any;
 
  async onModuleInit() {
    await this.$connect();
